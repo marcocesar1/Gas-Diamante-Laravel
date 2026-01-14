@@ -1,59 +1,87 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🚀 Proyecto Backend con Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Este proyecto es una aplicación web que permite gestionar los gastos y ingresos de un proveedor.
 
-## About Laravel
+URL de la aplicación en producción:
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+[https://oftalmologia-integral-texmelucan.art/gas-diamante-laravel/public/](https://oftalmologia-integral-texmelucan.art/gas-diamante-laravel/public/)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 📋 Requisitos previos
 
-## Learning Laravel
+Antes de comenzar, asegúrate de tener instalado lo siguiente:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- **Docker**
+- **Docker Compose**
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Puedes verificar la versión de Docker ejecutando el siguiente comando en tu terminal:
 
-## Laravel Sponsors
+```bash
+docker -v
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+# Debería mostrar algo como:
+Docker version 20.10.23, build 100c701
+```
 
-### Premium Partners
+Si no aparece la versión, puedes instalarla siguiendo las instrucciones de la documentación oficial de [Docker](https://docs.docker.com/engine/install/).
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
 
-## Contributing
+Una vez instalado docker, ingresa a la carpeta /docker y copia el archivo `.env.example` a `.env`.
+para tener la configuración necesaria para las credenciales de la base de datos en el servicio de docker-compose.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+En la raiz del proyecto tambien debes copiar el archivo `.env.example` a `.env` y cambiar las credenciales de la base de datos, si dejaste las mismas credenciales del archivo `/docker/.env` no necesitas cambiar nada.
 
-## Code of Conduct
+Después de esto, ejecuta el siguiente comando para levantar los servicios de docker-compose:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-## Security Vulnerabilities
+```bash
+cd docker
+docker compose up
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+en otra terminal ejecuta el siguiente comando para ingresar al container de php:
 
-## License
+```bash
+docker exec -it gas_app bash
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Si todo ha ido bien, deberías ver algo como esto:
+
+```bash
+root@gas_app:/var/www# 
+```
+
+Ahora puedes ejecutar los comandos de composer para instalar las dependencias del proyecto:
+
+```bash
+composer install
+```
+
+Correr las migraciones de la base de datos:
+
+```bash
+php artisan migrate
+```
+
+Una vez instaladas las dependencias, ejecuta el siguiente comando para ejecutar los seeders de la base de datos:
+
+```bash
+php artisan db:seed
+```
+
+Tambíen es necesario instalar los dependencias de node.js y npm:
+
+```bash
+npm install
+```
+
+Una vez instaladas las dependencias, puedes ejecutar el siguiente comando para levantar el servidor de desarrollo:
+
+```bash
+npm run dev
+```
+
+La aplicación por defecto estara corriendo en el puerto `8092` (puedes cambiar el puerto en el archivo docker-compose), para acceder a la aplicación en tu navegador con el siguiente enlace:
+
+http://localhost:8092
