@@ -128,29 +128,6 @@
                                                 >
                                                 <i class="fa-solid fa-eye"></i>
                                             </button>
-                                            <a
-                                                href="{{ route('provider.edit', $provider->id) }}"
-                                                class="text-gray-400 hover:text-blue-600 transition"
-                                                title="Editar"
-                                            >
-                                                <i class="fa-solid fa-pen-to-square"></i>
-                                            </a>
-                                            <form
-                                                id="delete-form-{{ $provider->id }}"
-                                                action="{{ route('provider.destroy', $provider->id) }}"
-                                                method="POST"
-                                            >
-                                                @csrf
-                                                @method('DELETE')
-                                                <button
-                                                    type="button"
-                                                    data-id="{{ $provider->id }}"
-                                                    class="delete-btn cursor-pointer text-gray-400 hover:text-red-600 transition"
-                                                    title="Eliminar"
-                                                >
-                                                    <i class="fa-solid fa-trash-can"></i>
-                                                </button>
-                                            </form>
                                         </div>
                                     </td>
                                 </tr>
